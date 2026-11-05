@@ -3,132 +3,121 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 
-const NAV = [
-  { label: "About",      id: "about"      },
-  { label: "Skills",     id: "skills"     },
-  { label: "Experience", id: "experience" },
-  { label: "Work",       id: "work"       },
-  { label: "Education",  id: "education"  },
+const navLinks = [
+  { name: "About", href: "about" },
+  { name: "Skills", href: "skills" },
+  { name: "Experience", href: "experience" },
+  { name: "Work", href: "work" },
+  { name: "Education", href: "education" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false);
-  const [open,     setOpen]         = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* lock body when mobile menu is open */
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-
-  const go = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+    setMobileMenuOpen(false);
   };
 
   return (
-    <>
-      <header
-        className={[
-          "fixed inset-x-0 top-0 z-50 transition-all duration-200",
-          scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-3"
-            : "bg-[#F8FAFC] py-5",
-        ].join(" ")}
-      >
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs py-3.5"
+          : "bg-[#F8FAFC]/90 backdrop-blur-xs py-5"
+      }`}
+    >
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+        {/* Brand Name — matching Mobile.pdf */}
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="text-slate-900 font-bold text-lg sm:text-xl tracking-tight hover:text-blue-600 transition-colors cursor-pointer text-left"
+        >
+          Hammad Ur Rehman
+        </button>
 
-          {/* wordmark */}
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="text-slate-900 font-bold text-lg tracking-tight hover:text-blue-600 transition-colors"
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navLinks.map((item) => (
+            <button
+              key={item.name}
+              onClick={() => scrollToSection(item.href)}
+              className="text-slate-600 hover:text-blue-600 text-sm font-medium transition-colors cursor-pointer"
+            >
+              {item.name}
+            </button>
+          ))}
+        </nav>
+
+        {/* Action Buttons */}
+        <div className="flex items-center gap-3">
+          <a
+            href="/resume/Hammad-Ur-Rehman-Resume.pdf"
+            download="Hammad-Ur-Rehman-Resume.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors bg-white shadow-2xs"
           >
-            Hammad Ur Rehman
+            <FileText className="w-3.5 h-3.5 text-slate-500" />
+            Resume
+          </a>
+
+          {/* Contact Button — 1:1 match with Mobile.pdf header */}
+          <button
+            onClick={() => scrollToSection("contact")}
+            className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-sm font-semibold px-5 py-2 rounded-xl transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+          >
+            Contact
           </button>
 
-          {/* desktop nav */}
-          <nav className="hidden md:flex items-center gap-7">
-            {NAV.map(n => (
-              <button
-                key={n.id}
-                onClick={() => go(n.id)}
-                className="text-slate-500 hover:text-slate-900 text-sm font-medium transition-colors"
-              >
-                {n.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* desktop actions */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <a
-              href="/resume/Hammad-Ur-Rehman-Resume.pdf"
-              download
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold hover:border-slate-500 hover:text-slate-900 transition-colors bg-white"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Résumé
-            </a>
-            <button
-              onClick={() => go("contact")}
-              className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm"
-            >
-              Contact
-            </button>
-          </div>
-
-          {/* mobile hamburger */}
+          {/* Mobile Menu Toggle */}
           <button
-            onClick={() => setOpen(v => !v)}
-            className="md:hidden p-1.5 text-slate-700 hover:text-blue-600 transition-colors"
-            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-1.5 text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </header>
+      </div>
 
-      {/* mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          {/* backdrop */}
-          <div
-            className="absolute inset-0 bg-slate-900/30 backdrop-blur-xs"
-            onClick={() => setOpen(false)}
-          />
-          {/* panel */}
-          <div className="absolute top-0 right-0 w-72 h-full bg-white shadow-2xl flex flex-col pt-20 px-6 pb-8">
-            <nav className="flex flex-col gap-1">
-              {NAV.map(n => (
-                <button
-                  key={n.id}
-                  onClick={() => go(n.id)}
-                  className="text-left py-2.5 text-base font-medium text-slate-700 hover:text-blue-600 border-b border-slate-100 last:border-0 transition-colors"
-                >
-                  {n.label}
-                </button>
-              ))}
-            </nav>
-            <div className="mt-auto flex flex-col gap-2.5">
+      {/* Mobile Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-lg">
+          <div className="flex flex-col gap-3.5">
+            {navLinks.map((item) => (
+              <button
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                className="text-left text-slate-700 hover:text-blue-600 text-base font-medium py-1 cursor-pointer"
+              >
+                {item.name}
+              </button>
+            ))}
+            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
               <a
                 href="/resume/Hammad-Ur-Rehman-Resume.pdf"
-                download
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                download="Hammad-Ur-Rehman-Resume.pdf"
+                className="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50"
               >
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4 text-slate-500" />
                 Download Résumé
               </a>
               <a
                 href="https://www.linkedin.com/in/hammad-ur-rehman-b36b8229b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
               >
                 LinkedIn Profile
                 <ArrowUpRight className="w-4 h-4" />
@@ -137,6 +126,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </>
+    </header>
   );
 }

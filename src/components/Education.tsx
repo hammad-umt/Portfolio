@@ -49,27 +49,8 @@ export default function Education() {
             </div>
           </div>
 
-          {/* Hafiz-e-Quran Distinction Card */}
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-blue-600 mb-2">
-                <BookOpen className="w-5 h-5" />
-                <span className="text-xs font-bold uppercase tracking-wider">Religious Distinction</span>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900">
-                Hafiz-e-Quran
-              </h3>
-              <p className="text-slate-600 text-sm mt-1 leading-relaxed">
-                Complete memorization of the Holy Quran with Tajweed — reflecting deep personal dedication, mental focus, and disciplined attention to detail.
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-600">
-              <span>Qualification</span>
-              <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-blue-700 font-bold">
-                Hifz-ul-Quran
-              </span>
-            </div>
-          </div>
+
+
         </div>
 
         {/* Certificates Section — 1:1 match with Mobile.pdf */}

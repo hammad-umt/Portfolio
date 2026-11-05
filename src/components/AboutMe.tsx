@@ -52,15 +52,7 @@ export default function AboutMe() {
             <p className="text-xs text-slate-600 mt-0.5">UMT Lahore (2022–2026)</p>
           </div>
 
-          {/* Card 3: Hafiz-e-Quran */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="flex items-center gap-2 text-blue-600 mb-2">
-              <BookOpen className="w-4 h-4" />
-              <span className="text-xs font-bold uppercase tracking-wider">Honor</span>
-            </div>
-            <p className="text-sm font-bold text-slate-900">Hafiz-e-Quran</p>
-            <p className="text-xs text-slate-600 mt-0.5">Complete Quran Hifz</p>
-          </div>
+
 
           {/* Card 4: Location */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
