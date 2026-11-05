@@ -1,171 +1,136 @@
 "use client";
+
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Mail } from "lucide-react";
+import React from "react";
+import {
+  ArrowDown, FileText, CheckCircle2, Smartphone,
+  ShieldCheck, Bug, ExternalLink,
+} from "lucide-react";
 
-const HeroSection = () => {
-  const [mounted, setMounted] = useState(false);
+function scrollTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
+export default function HeroSection() {
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center pt-20 pb-16 px-6 md:px-10"
-    >
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Content — 7 cols */}
-          <div
-            className={`lg:col-span-7 space-y-8 ${
-              mounted ? "animate-reveal-left" : "opacity-0"
-            }`}
-          >
-            {/* Availability Badge */}
-            <div className="flex items-center gap-2.5 w-fit">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+    <section className="pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          {/* ── left ── */}
+          <div className="lg:col-span-7 space-y-7">
+
+            {/* status pill */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-sm text-[var(--text-muted)] font-medium tracking-wide">
-                Available for opportunities
-              </span>
+              Associate Software QA Engineer · <strong>CureMD</strong>
             </div>
 
-            {/* Name */}
-            <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-normal leading-[1.05] tracking-tight">
-                <span className="text-[var(--text-primary)]">Hammad</span>
-                <br />
-                <span className="italic text-[var(--accent)]">Ur Rehman</span>
-              </h1>
-              <p className="text-lg md:text-xl text-[var(--text-secondary)] font-[family-name:var(--font-inter)] font-light max-w-xl leading-relaxed">
-                Full Stack Developer crafting production-ready web applications
-                with{" "}
-                <span className="font-medium text-[var(--text-primary)]">
-                  ASP.NET Core
-                </span>
-                ,{" "}
-                <span className="font-medium text-[var(--text-primary)]">
-                  MERN Stack
-                </span>
-                , &{" "}
-                <span className="font-medium text-[var(--text-primary)]">
-                  Next.js
-                </span>
+            {/* headline */}
+            <div className="space-y-3">
+              <p className="text-blue-600 text-xs font-bold tracking-widest uppercase">
+                ASSOCIATE SOFTWARE QA ENGINEER · LAHORE, PK
               </p>
+              <h1 className="text-4xl sm:text-5xl md:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+                Hi, I&apos;m Hammad.{" "}
+                <span className="text-blue-600">
+                  I make software work the way it should.
+                </span>
+              </h1>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            {/* sub-text */}
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-lg">
+              Software Engineering graduate, now fully focused on quality assurance.
+              I write precise test cases, file detailed bug reports, and validate APIs — currently testing CureMD&apos;s{" "}
+              <span className="font-semibold text-slate-800">Avalon EHR iOS app</span>.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <button
-                onClick={() =>
-                  document
-                    .getElementById("projects")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="px-7 py-3 bg-[var(--text-primary)] text-[var(--bg-primary)] font-medium rounded-full hover:bg-[var(--accent)] transition-colors duration-300 text-sm text-center"
+                onClick={() => scrollTo("work")}
+                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors shadow-sm"
               >
-                View My Work
+                View my work
+                <ArrowDown className="w-4 h-4" />
               </button>
               <a
                 href="/resume/Hammad-Ur-Rehman-Resume.pdf"
-                download="Hammad-Ur-Rehman-Resume.pdf"
-                className="px-7 py-3 border border-[var(--border-strong)] text-[var(--text-primary)] font-medium rounded-full hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-300 text-sm text-center"
+                download
+                className="inline-flex items-center justify-center gap-2 border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors"
               >
-                Download Resume
+                <FileText className="w-4 h-4" />
+                Download résumé
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-5 pt-2">
-              <a
-                href="https://github.com/hammad-umt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300"
-                aria-label="GitHub Profile"
-              >
-                <FontAwesomeIcon icon={faGithub} className="text-xl" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/hammad-ur-rehman-b36b8229b/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300"
-                aria-label="LinkedIn Profile"
-              >
-                <FontAwesomeIcon icon={faLinkedin} className="text-xl" />
-              </a>
-              <a
-                href="mailto:hammadurrehmanse@gmail.com"
-                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300"
-                aria-label="Send Email"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
-              <div className="w-px h-5 bg-[var(--border-strong)]" />
-              <span className="text-sm text-[var(--text-faint)]">
-                Lahore, Pakistan
+            {/* tag row */}
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 border-t border-slate-200 text-xs font-medium text-slate-700">
+              <span className="flex items-center gap-1.5">
+                <Smartphone className="w-3.5 h-3.5 text-blue-600" />
+                Avalon EHR iOS QA
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                Manual &amp; Exploratory Testing
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                Postman API Validation
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Bug className="w-3.5 h-3.5 text-blue-600" />
+                Jira Defect Lifecycle
               </span>
             </div>
           </div>
 
-          {/* Right: Profile Image — 5 cols */}
-          <div
-            className={`lg:col-span-5 flex justify-center lg:justify-end ${
-              mounted ? "animate-reveal-right" : "opacity-0"
-            }`}
-            style={{ animationDelay: "0.15s" }}
-          >
-            <div className="relative w-72 h-80 sm:w-80 sm:h-[22rem] md:w-[22rem] md:h-[26rem]">
-              {/* Accent border offset */}
-              <div className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border-2 border-[var(--accent)]/20" />
-              <Image
-                src="/MyImage.png"
-                alt="Hammad Ur Rehman — Full Stack Developer"
-                width={400}
-                height={480}
-                priority
-                className="relative w-full h-full rounded-2xl object-cover shadow-lg"
-              />
+          {/* ── right: profile card ── */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-xs">
+              <div className="rounded-2xl bg-white border border-slate-200 p-3 shadow-md">
+                {/* photo */}
+                <div className="relative aspect-4/5 w-full rounded-xl overflow-hidden bg-slate-100">
+                  <Image
+                    src="/MyImage.png"
+                    alt="Hammad Ur Rehman — Associate Software QA Engineer at CureMD"
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 90vw, 320px"
+                  />
+                </div>
+
+                {/* footer strip */}
+                <div className="mt-3 flex items-center justify-between gap-2 px-1 py-0.5">
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 leading-tight">
+                      Associate Software QA Engineer
+                    </p>
+                    <p className="text-[11px] text-blue-600 font-semibold mt-0.5">
+                      CureMD · Avalon EHR iOS
+                    </p>
+                  </div>
+                  <a
+                    href="https://www.linkedin.com/in/hammad-ur-rehman-b36b8229b/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="LinkedIn Profile"
+                    className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shrink-0"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Scroll Indicator */}
-        <div className="flex justify-center mt-16 lg:mt-20">
-          <button
-            onClick={() =>
-              document
-                .getElementById("about")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="text-[var(--text-faint)] hover:text-[var(--accent)] transition-colors duration-300 animate-bounce"
-            aria-label="Scroll to About section"
-          >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
-          </button>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

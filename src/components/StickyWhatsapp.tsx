@@ -1,31 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import React from "react";
+import { MessageCircle } from "lucide-react";
 
-const StickyWhatsapp = () => {
-  function whatsappBtn() {
-    window.open("https://wa.me/923349711129?text=Hi%20Hammad");
-  }
+export default function StickyWhatsapp() {
+  const handleOpen = () => {
+    window.open("https://wa.me/923349711129?text=Hi%20Hammad", "_blank");
+  };
 
   return (
     <button
-      onClick={whatsappBtn}
-      className="group fixed bottom-6 right-6 z-40 h-13 w-13 rounded-full bg-[#25D366] p-3 shadow-md shadow-black/10 ring-1 ring-black/5 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/20 active:scale-95 md:bottom-8 md:right-8"
-      aria-label="Contact via WhatsApp"
+      onClick={handleOpen}
+      className="group fixed bottom-5 right-5 z-40 h-12 w-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#20bd5a] active:scale-95 cursor-pointer"
+      aria-label="Chat on WhatsApp"
     >
-      <span className="pointer-events-none absolute right-16 top-1/2 hidden -translate-y-1/2 rounded-md bg-[var(--text-primary)] px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 md:block whitespace-nowrap">
+      <span className="pointer-events-none absolute right-14 top-1/2 hidden -translate-y-1/2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 md:block whitespace-nowrap">
         Chat on WhatsApp
       </span>
-      <Image
-        src="/skills_icons/Whatsapp.svg"
-        alt="WhatsApp"
-        width={32}
-        height={32}
-        className="h-full w-full object-contain"
-      />
+      <MessageCircle className="w-6 h-6 fill-white stroke-none" />
     </button>
   );
-};
-
-export default StickyWhatsapp;
+}

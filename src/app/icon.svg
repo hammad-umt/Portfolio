@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Rounded Squircle Background -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#334155" stroke-width="1.5" />
+  
+  <!-- Modern Geometric 'H' Monogram -->
+  <!-- Left Pillar -->
+  <rect x="17" y="16" width="7" height="32" rx="3.5" fill="#FFFFFF" />
+  
+  <!-- Right Pillar -->
+  <rect x="40" y="16" width="7" height="32" rx="3.5" fill="#FFFFFF" />
+  
+  <!-- Crossbar -->
+  <rect x="22" y="28.5" width="20" height="7" rx="3.5" fill="#FFFFFF" />
+  
+  <!-- QA Accent Dot / Badge -->
+  <circle cx="43.5" cy="18" r="4" fill="url(#accentGrad)" />
+  <circle cx="43.5" cy="18" r="2" fill="#93C5FD" />
+</svg>
+

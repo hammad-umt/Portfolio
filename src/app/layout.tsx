@@ -1,78 +1,69 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
-config.autoAddCss = false; 
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import ToastProvider from "@/components/ui/ToastProvider";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: "#2563EB",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: "Hammad Ur Rehman — Full Stack Developer",
+  title: "Hammad Ur Rehman — Associate Software QA Engineer",
   description:
-    "Software Engineer specializing in ASP.NET Core, MERN Stack, and Next.js. Building production-ready web applications with clean, scalable architecture.",
+    "Associate Software Quality Assurance Engineer at CureMD, testing the Avalon EHR iOS application. Software Engineering graduate from UMT Lahore. Specialising in manual testing, test-case design, iOS mobile QA, Jira defect management, and Postman API validation.",
   keywords: [
     "Hammad Ur Rehman",
-    "Full Stack Developer",
-    "ASP.NET Core",
-    "MERN Stack",
-    "Next.js",
-    "Software Engineer",
-    "Lahore",
+    "Associate Software Quality Assurance Engineer",
+    "QA Engineer",
+    "CureMD",
+    "Avalon EHR",
+    "iOS Testing",
+    "TestFlight",
+    "Manual Testing",
+    "Test Cases",
+    "Bug Reports",
+    "API Testing",
+    "Postman",
+    "Jira",
+    "UMT Lahore",
+    "Hafiz-e-Quran",
     "Pakistan",
-    "React",
-    "Node.js",
   ],
   authors: [{ name: "Hammad Ur Rehman" }],
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+  },
   openGraph: {
-    title: "Hammad Ur Rehman — Full Stack Developer",
+    title: "Hammad Ur Rehman — Associate Software QA Engineer",
     description:
-      "Software Engineer specializing in ASP.NET Core, MERN Stack, and Next.js.",
+      "Testing CureMD's Avalon EHR iOS app. Making healthcare software work the way it should.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hammad Ur Rehman — Full Stack Developer",
+    title: "Hammad Ur Rehman — Associate Software QA Engineer",
     description:
-      "Software Engineer specializing in ASP.NET Core, MERN Stack, and Next.js.",
+      "Testing CureMD's Avalon EHR iOS app. Making healthcare software work the way it should.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased`}
-      >
+    <html lang="en" className="scroll-smooth">
+      <head>
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+      </head>
+      <body className="antialiased bg-[#F8FAFC] text-slate-900 selection:bg-blue-100 selection:text-blue-900 min-h-screen font-sans">
         {children}
         <ToastProvider />
       </body>
