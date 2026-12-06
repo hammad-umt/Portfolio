@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Building2, Calendar, MapPin, CheckCircle2, Smartphone } from "lucide-react";
+import { CheckCircle2, Smartphone } from "lucide-react";
+import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 
 interface JobExperience {
   period: string;
@@ -21,15 +22,15 @@ const experiences: JobExperience[] = [
     role: "Associate Software Quality Assurance Engineer",
     company: "CureMD",
     isCurrent: true,
-    projectFocus: "Avalon EHR iOS Application",
+    projectFocus: "EHR iOS Application",
     summary:
-      "Testing CureMD's flagship Avalon Electronic Health Record (EHR) iOS mobile application on iPhone and iPad, alongside enterprise healthcare workflows and RESTful APIs.",
+      "Testing CureMD's Electronic Health Record (EHR) iOS mobile application on iPhone and iPad, alongside enterprise healthcare workflows and RESTful APIs.",
     bullets: [
-      "Performing end-to-end manual, functional, and exploratory testing on the Avalon EHR iOS application distributed through TestFlight on physical Apple devices.",
+      "Performing end-to-end manual, functional, and exploratory testing on the EHR iOS application distributed through TestFlight on physical Apple devices.",
       "Validating critical clinical mobile workflows: patient charts, appointment scheduling, electronic prescriptions (e-Rx), and clinical documentation.",
       "Verifying iOS-specific features: Face ID biometric authentication, camera document capture, push notification delivery, and offline-to-online network synchronization.",
       "Validating backend RESTful APIs using Postman to verify HTTP status codes, request schemas, authentication tokens, and edge-case error responses.",
-      "Reporting well-documented defect tickets in Jira with detailed reproduction steps, device logs, and screen recordings to facilitate quick developer resolution.",
+      "Logging well-documented bug work items in Azure DevOps (Azure Boards) with detailed reproduction steps, device logs, and screen recordings to accelerate developer resolution.",
       "Collaborating closely with development and product teams during sprint cycles to re-test and verify bug fixes prior to production releases.",
     ],
   },
@@ -64,7 +65,6 @@ export default function Experience() {
   return (
     <section id="experience" className="py-16 sm:py-24 px-5 sm:px-8 bg-white border-y border-slate-200">
       <div className="max-w-4xl mx-auto">
-        {/* Section Header — 1:1 match with Mobile.pdf */}
         <div className="mb-10">
           <p className="text-blue-600 font-bold text-xs sm:text-sm tracking-wider uppercase mb-2">
             EXPERIENCE
@@ -74,52 +74,53 @@ export default function Experience() {
           </h2>
         </div>
 
-        {/* Experience List — matches Mobile.pdf clean typography + divider lines */}
         <div className="divide-y divide-slate-200">
           {experiences.map((exp, idx) => (
-            <div key={idx} className="py-8 first:pt-0 last:pb-0">
-              {/* Period & Location + Badge */}
-              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium mb-1.5">
-                <span>{exp.period} · {exp.location}</span>
-                {exp.isCurrent && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Current Role
+            <AnimateOnScroll key={exp.company} delay={idx * 70}>
+              <div className="py-8 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium mb-1.5">
+                  <span>
+                    {exp.period} · {exp.location}
                   </span>
-                )}
-                {exp.projectFocus && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
-                    <Smartphone className="w-3 h-3 text-blue-600" />
-                    {exp.projectFocus}
-                  </span>
-                )}
+                  {exp.isCurrent && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Current Role
+                    </span>
+                  )}
+                  {exp.projectFocus && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+                      <Smartphone className="w-3 h-3 text-blue-600" />
+                      {exp.projectFocus}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                  {exp.role}
+                </h3>
+
+                <p className="text-blue-600 font-bold text-base sm:text-lg mt-0.5 mb-3">
+                  {exp.company}
+                </p>
+
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                  {exp.summary}
+                </p>
+
+                <ul className="space-y-2 pt-1">
+                  {exp.bullets.map((bullet, bIdx) => (
+                    <li
+                      key={bIdx}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              {/* Role */}
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                {exp.role}
-              </h3>
-
-              {/* Company — Blue text 1:1 like Mobile.pdf */}
-              <p className="text-blue-600 font-bold text-base sm:text-lg mt-0.5 mb-3">
-                {exp.company}
-              </p>
-
-              {/* Summary */}
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
-                {exp.summary}
-              </p>
-
-              {/* Detailed Bullet Points */}
-              <ul className="space-y-2 pt-1">
-                {exp.bullets.map((bullet, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </AnimateOnScroll>
           ))}
         </div>
       </div>

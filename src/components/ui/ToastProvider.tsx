@@ -1,22 +1,24 @@
 "use client";
+
 import { Toaster } from "sonner";
 
-const ToastProvider = () => {
+export default function ToastProvider() {
   return (
     <Toaster
       position="top-right"
       richColors
-      closeButton={true} // ✅ show close button (small X)
+      closeButton
+      duration={3500}
       toastOptions={{
         style: {
           fontSize: "14px",
-          borderRadius: "8px",
-          padding: "20px 16px",
-          color: "#ffffff",
+          fontWeight: 500,
+          borderRadius: "12px",
+          padding: "14px 16px",
+          boxShadow:
+            "0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -6px rgba(15, 23, 42, 0.08)",
         },
       }}
     />
   );
-};
-
-export default ToastProvider;
+}

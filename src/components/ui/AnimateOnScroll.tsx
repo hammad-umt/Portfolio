@@ -1,56 +1,61 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
 
 interface Props {
   children: React.ReactNode;
-  animation?: "fade" | "slide-up" | "slide-left" | "slide-right" | "scale";
+  animation?: "fade" | "slide-up" | "scale";
   delay?: number;
+  className?: string;
 }
 
 export default function AnimateOnScroll({
   children,
-  animation = "fade",
+  animation = "slide-up",
   delay = 0,
+  className = "",
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
+          if (delay > 0) {
+            timer = setTimeout(() => setIsVisible(true), delay);
+          } else {
             setIsVisible(true);
-          }, delay);
+          }
+          observer.unobserve(el);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
     );
 
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(el);
 
     return () => {
-      if (ref.current) observer.unobserve(ref.current);
+      if (timer) clearTimeout(timer);
+      observer.disconnect();
     };
   }, [delay]);
 
   const animationClass = {
-    fade: "reveal-fade",
-    "slide-up": "reveal-up",
-    "slide-left": "reveal-left",
-    "slide-right": "reveal-right",
-    scale: "reveal-scale",
+    fade: "animate-fade-in",
+    "slide-up": "animate-fade-up",
+    scale: "animate-scale-in",
   }[animation];
 
   return (
     <div
       ref={ref}
-      className={isVisible ? animationClass : "opacity-0"}
-      style={{
-        transitionProperty: isVisible ? "none" : "opacity",
-        transitionDuration: "0.7s",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
+      className={`${isVisible ? animationClass : "scroll-reveal-hidden"} ${className}`.trim()}
     >
       {children}
     </div>

@@ -11,14 +11,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Hammad Ur Rehman — Associate Software Quality Assurance Engineer",
   description:
-    "Associate Software Quality Assurance Engineer at CureMD testing the Avalon EHR iOS application. Software Engineering graduate from UMT Lahore, -e-Quran. Specializing in manual testing, test case design, iOS mobile QA, defect tracking in Jira, and REST API testing with Postman.",
+    "Associate Software Quality Assurance Engineer at CureMD testing EHR iOS and healthcare web applications. Software Engineering graduate from UMT Lahore specializing in manual testing, test case design, mobile QA, defect tracking in Azure DevOps, and REST API testing with Postman.",
   keywords: [
     "Hammad Ur Rehman",
     "Quality Assurance Engineer",
     "QA Engineer",
     "Associate Software Quality Assurance Engineer",
     "CureMD",
-    "Avalon EHR",
+    "Azure DevOps",
+    "EHR Testing",
     "iOS Testing",
     "TestFlight",
     "Manual Testing",
@@ -29,7 +30,6 @@ export const metadata: Metadata = {
     "Swagger",
     "Software Engineer",
     "UMT Lahore",
-
     "Lahore",
     "Pakistan",
   ],
@@ -47,12 +47,21 @@ export const metadata: Metadata = {
       "Associate Software QA Engineer at CureMD. Helping make software work the way it should.",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/MyImage.png",
+        width: 800,
+        height: 960,
+        alt: "Hammad Ur Rehman — Associate Software QA Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hammad Ur Rehman — Associate Software Quality Assurance Engineer",
     description:
       "Associate Software QA Engineer at CureMD. Helping make software work the way it should.",
+    images: ["/MyImage.png"],
   },
   robots: {
     index: true,
@@ -67,9 +76,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-      </head>
       <body className="antialiased bg-[#F8FAFC] text-slate-900 selection:bg-blue-100 selection:text-blue-900 min-h-screen">
         {children}
         <ToastProvider />

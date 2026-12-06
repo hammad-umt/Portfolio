@@ -15,40 +15,31 @@ export default function HomePage() {
       <Navbar />
 
       <main>
-        {/* Hero Section */}
         <HeroSection />
 
-        {/* About Me */}
         <ScrollFade>
           <AboutMe />
         </ScrollFade>
 
-        {/* Skills */}
         <ScrollFade>
           <Skills />
         </ScrollFade>
 
-        {/* Experience */}
         <ScrollFade>
           <Experience />
         </ScrollFade>
 
-        {/* Work: QA Samples & Projects */}
         <ScrollFade>
           <Projects />
         </ScrollFade>
 
-        {/* Education & Learning */}
         <ScrollFade>
           <Education />
         </ScrollFade>
-
-        {/* Contact & Footer — Dark Section */}
-        <Contact />
-
-        {/* WhatsApp Float */}
-        <StickyWhatsapp />
       </main>
+
+      <Contact />
+      <StickyWhatsapp />
     </div>
   );
 }
