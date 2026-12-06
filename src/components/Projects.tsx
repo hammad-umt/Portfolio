@@ -200,7 +200,7 @@ export default function Projects() {
       <div className="space-y-6">
         {/* SAMPLE 01 */}
         <AnimateOnScroll>
-          <div className="p-6 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-2">
                 <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
@@ -226,7 +226,7 @@ export default function Projects() {
 
         {/* SAMPLE 02 */}
         <AnimateOnScroll delay={60}>
-          <div className="p-6 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-2">
                 <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
@@ -252,7 +252,7 @@ export default function Projects() {
 
         {/* SAMPLE 03 */}
         <AnimateOnScroll delay={100}>
-          <div className="p-6 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-200 shadow-2xs group">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-2">
                 <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
@@ -278,7 +278,7 @@ export default function Projects() {
 
         {/* PROJECT 01: ClinicOS */}
         <AnimateOnScroll delay={140}>
-          <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
             <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
               PROJECT
             </span>
@@ -308,7 +308,7 @@ export default function Projects() {
 
         {/* PROJECT 02: CyberSentinel */}
         <AnimateOnScroll delay={180}>
-          <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
             <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
               PROJECT
             </span>
