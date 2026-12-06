@@ -76,10 +76,13 @@ export default function Contact() {
   };
 
   return (
-    <footer id="contact" className="py-16 sm:py-24 px-5 sm:px-8 bg-[#0F172A] text-white">
-      <div className="max-w-3xl mx-auto space-y-8">
+    <footer
+      id="contact"
+      className="pt-14 pb-24 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#0F172A] text-white"
+    >
+      <div className="max-w-3xl mx-auto space-y-7 sm:space-y-8">
         <div className="space-y-3">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
             Let us work together on quality.
           </h2>
           <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
@@ -90,14 +93,14 @@ export default function Contact() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <a
             href={`mailto:${email}`}
-            className="flex-1 px-5 py-4 rounded-xl bg-white text-slate-900 font-semibold text-sm sm:text-base text-center hover:bg-slate-100 transition-colors shadow-sm truncate"
+            className="flex-1 min-w-0 px-4 py-3.5 sm:px-5 sm:py-4 rounded-xl bg-white text-slate-900 font-semibold text-sm sm:text-base text-center hover:bg-slate-100 transition-colors shadow-sm break-all sm:break-normal"
           >
             {email}
           </a>
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="px-5 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="px-5 py-3.5 sm:py-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 border border-slate-700 text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
             title="Copy Email"
           >
             {copied ? (
@@ -114,12 +117,12 @@ export default function Contact() {
           </button>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <a
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex-1 py-3.5 px-6 rounded-xl border border-slate-600 hover:border-blue-400 text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-white/5 hover:-translate-y-0.5 cursor-pointer"
+            className="group py-3.5 px-5 rounded-xl border border-slate-600 hover:border-blue-400 text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-white/5 sm:hover:-translate-y-0.5 cursor-pointer"
           >
             <Linkedin className="w-4 h-4 text-blue-400" />
             LinkedIn
@@ -130,7 +133,7 @@ export default function Contact() {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex-1 py-3.5 px-6 rounded-xl border border-slate-600 hover:border-white text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-white/5 hover:-translate-y-0.5 cursor-pointer"
+            className="group py-3.5 px-5 rounded-xl border border-slate-600 hover:border-white text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-white/5 sm:hover:-translate-y-0.5 cursor-pointer"
           >
             <Github className="w-4 h-4 text-slate-300" />
             GitHub
@@ -141,35 +144,35 @@ export default function Contact() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 py-3.5 px-6 rounded-xl border border-slate-600 hover:border-emerald-500 text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-emerald-950/20 hover:-translate-y-0.5 cursor-pointer"
+            className="py-3.5 px-5 rounded-xl border border-slate-600 hover:border-emerald-500 text-white font-semibold text-sm text-center transition-all flex items-center justify-center gap-2 hover:bg-emerald-950/20 sm:hover:-translate-y-0.5 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 text-emerald-400" />
             WhatsApp
           </a>
         </div>
 
-        <div className="pt-2">
+        <div className="pt-1">
           {!showForm ? (
             <button
               type="button"
               onClick={() => setShowForm(true)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors py-2 cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors py-2 cursor-pointer"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-4 h-4" />
               Need to drop a direct message? Open quick contact form
             </button>
           ) : (
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="mt-4 p-5 sm:p-6 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-4 animate-slide-down"
+              className="mt-4 p-4 sm:p-6 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-4 animate-slide-down"
             >
               <div className="flex items-center justify-between">
                 <h4 className="text-sm font-bold text-white">Quick Message Form</h4>
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                  className="text-xs text-slate-400 hover:text-white cursor-pointer py-1 px-2"
                 >
                   Cancel
                 </button>
@@ -186,7 +189,7 @@ export default function Contact() {
                     name="name"
                     required
                     placeholder="e.g. Alex"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-base sm:text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                   />
                 </div>
                 <div>
@@ -199,7 +202,7 @@ export default function Contact() {
                     name="email"
                     required
                     placeholder="name@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-base sm:text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                   />
                 </div>
               </div>
@@ -214,7 +217,7 @@ export default function Contact() {
                   required
                   rows={3}
                   placeholder="Hi Hammad, I saw your QA portfolio and would like to connect..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-blue-500 resize-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-base sm:text-sm focus:outline-hidden focus:border-blue-500 resize-none transition-colors"
                 />
               </div>
 

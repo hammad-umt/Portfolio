@@ -26,8 +26,8 @@ const highlights = [
 
 export default function AboutMe() {
   return (
-    <section id="about" className="py-16 sm:py-24 px-5 sm:px-8 bg-white border-y border-slate-200">
-      <div className="max-w-4xl mx-auto space-y-10">
+    <section id="about" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200">
+      <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
         <div>
           <p className="text-blue-600 font-bold text-xs sm:text-sm tracking-wider uppercase mb-2">
             ABOUT ME

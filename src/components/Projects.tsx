@@ -187,8 +187,8 @@ export default function Projects() {
   }, [activeModal]);
 
   return (
-    <section id="work" className="py-16 sm:py-24 px-5 sm:px-8 max-w-4xl mx-auto">
-      <div className="mb-10">
+    <section id="work" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div className="mb-8 sm:mb-10">
         <p className="text-blue-600 font-bold text-xs sm:text-sm tracking-wider uppercase mb-2">
           WORK
         </p>
@@ -342,10 +342,10 @@ export default function Projects() {
             {moreProjects.map((project) => (
               <div
                 key={project.title}
-                className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all duration-200"
+                className="p-5 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all duration-200"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <span className="text-blue-600 font-bold text-xs tracking-wider uppercase">
                       PROJECT
                     </span>
@@ -416,7 +416,7 @@ export default function Projects() {
       {/* MODAL 01: Test Case Sheet Viewer */}
       {activeModal === "test-cases" && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveModal(null);
           }}
@@ -424,26 +424,26 @@ export default function Projects() {
           aria-modal="true"
           aria-labelledby="modal-test-cases-title"
         >
-          <div className="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 max-h-[90vh] flex flex-col animate-scale-in">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <div>
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90dvh] flex flex-col animate-scale-in">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wider">
                   QA Artifact Sample
                 </span>
-                <h4 id="modal-test-cases-title" className="text-lg font-bold text-slate-900">
+                <h4 id="modal-test-cases-title" className="text-base sm:text-lg font-bold text-slate-900">
                   EHR iOS &amp; Clinical Scheduling Test Cases
                 </h4>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 border-b border-slate-100 bg-white grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-4 sm:p-6 border-b border-slate-100 bg-white grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <p className="text-slate-500 font-medium">Total Cases</p>
                 <p className="text-base font-bold text-slate-900">5 Cases</p>
@@ -462,7 +462,7 @@ export default function Projects() {
               </div>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
               {sampleTestCases.map((tc) => (
                 <div
                   key={tc.id}
@@ -537,7 +537,7 @@ export default function Projects() {
       {/* MODAL 02: Azure DevOps Bug Work Item Viewer */}
       {activeModal === "bug-report" && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveModal(null);
           }}
@@ -545,9 +545,9 @@ export default function Projects() {
           aria-modal="true"
           aria-labelledby="modal-bug-report-title"
         >
-          <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 max-h-[90vh] flex flex-col animate-scale-in">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-2">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90dvh] flex flex-col animate-scale-in">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span className="px-2 py-0.5 rounded bg-red-100 text-red-800 font-mono font-bold text-xs">
                   Bug #AB-104
                 </span>
@@ -557,14 +557,14 @@ export default function Projects() {
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-5 text-sm">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-5 text-sm">
               <div>
                 <h4 id="modal-bug-report-title" className="text-lg font-bold text-slate-900 leading-snug">
                   [EHR-iOS] Concurrent appointment slot booking allowed during network latency window without server lock
@@ -651,7 +651,7 @@ Response: 200 OK (Expected: 409 Conflict - Missing optimistic row-lock validatio
       {/* MODAL 03: Postman REST API Validation Suite */}
       {activeModal === "api-suite" && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveModal(null);
           }}
@@ -659,41 +659,41 @@ Response: 200 OK (Expected: 409 Conflict - Missing optimistic row-lock validatio
           aria-modal="true"
           aria-labelledby="modal-api-suite-title"
         >
-          <div className="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 max-h-[90vh] flex flex-col animate-scale-in">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <div>
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90dvh] flex flex-col animate-scale-in">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
                   Postman Collection Sample
                 </span>
-                <h4 id="modal-api-suite-title" className="text-lg font-bold text-slate-900">
+                <h4 id="modal-api-suite-title" className="text-base sm:text-lg font-bold text-slate-900">
                   REST API Validation &amp; Security Checks
                 </h4>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
               {apiTestChecks.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-xl border ${
+                  className={`p-3.5 sm:p-4 rounded-xl border ${
                     item.status === "FAIL"
                       ? "bg-red-50/40 border-red-200"
                       : "bg-white border-slate-200"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                      <span className="font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded shrink-0">
                         {item.method}
                       </span>
-                      <code className="font-mono font-semibold text-slate-800">
+                      <code className="font-mono font-semibold text-slate-800 break-all sm:break-normal">
                         {item.endpoint}
                       </code>
                     </div>

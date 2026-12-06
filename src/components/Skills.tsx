@@ -54,8 +54,8 @@ const techPills = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-24 px-5 sm:px-8 max-w-4xl mx-auto">
-      <div className="mb-10">
+    <section id="skills" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div className="mb-8 sm:mb-10">
         <p className="text-blue-600 font-bold text-xs sm:text-sm tracking-wider uppercase mb-2">
           SKILLS
         </p>
@@ -105,7 +105,7 @@ export default function Skills() {
           {techPills.map((pill) => (
             <span
               key={pill}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50/50 hover:-translate-y-0.5 transition-all duration-150 cursor-default select-none shadow-2xs"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50/50 hover:-translate-y-0.5 transition-all duration-150 cursor-default select-none shadow-2xs"
             >
               {pill}
             </span>

@@ -9,6 +9,8 @@ export default function ToastProvider() {
       richColors
       closeButton
       duration={3500}
+      offset={{ top: 72, right: 16 }}
+      mobileOffset={{ top: 72, left: 16, right: 16 }}
       toastOptions={{
         style: {
           fontSize: "14px",

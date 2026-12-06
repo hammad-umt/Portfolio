@@ -15,8 +15,8 @@ const certificates = [
 
 export default function Education() {
   return (
-    <section id="education" className="py-16 sm:py-24 px-5 sm:px-8 bg-white border-y border-slate-200">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <section id="education" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200">
+      <div className="max-w-4xl mx-auto space-y-7 sm:space-y-8">
         <div>
           <p className="text-blue-600 font-bold text-xs sm:text-sm tracking-wider uppercase mb-2">
             EDUCATION

@@ -78,19 +78,19 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs py-3.5"
-          : "bg-[#F8FAFC]/90 backdrop-blur-xs py-5"
+          ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs py-3 sm:py-3.5"
+          : "bg-[#F8FAFC]/90 backdrop-blur-xs py-3.5 sm:py-5"
       }`}
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="text-slate-900 font-bold text-lg sm:text-xl tracking-tight hover:text-blue-600 transition-colors cursor-pointer text-left"
+          className="text-slate-900 font-bold text-base sm:text-xl tracking-tight hover:text-blue-600 transition-colors cursor-pointer text-left whitespace-nowrap shrink-0"
         >
           Hammad Ur Rehman
         </button>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary">
           {navLinks.map((item) => {
             const isActive = activeSection === item.href;
             return (
@@ -114,7 +114,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="/resume/Hammad-Ur-Rehman-Resume.pdf"
             download="Hammad-Ur-Rehman-Resume.pdf"
@@ -126,14 +126,14 @@ export default function Navbar() {
 
           <button
             onClick={() => scrollToSection("contact")}
-            className="bg-blue-600 hover:bg-blue-700 active:scale-[0.97] text-white text-sm font-semibold px-5 py-2 rounded-xl transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+            className="bg-blue-600 hover:bg-blue-700 active:scale-[0.97] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2 rounded-xl transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5"
           >
             Contact
           </button>
 
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-1.5 text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
+            className="md:hidden p-2 -mr-1 text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -143,26 +143,26 @@ export default function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-lg animate-slide-down">
-          <div className="flex flex-col gap-3.5">
+        <div className="md:hidden bg-white border-b border-slate-200 px-4 sm:px-6 py-4 shadow-lg animate-slide-down max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          <div className="flex flex-col gap-1">
             {navLinks.map((item) => (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className={`text-left text-base font-medium py-1 cursor-pointer transition-colors ${
+                className={`text-left text-base font-medium py-2.5 px-2 rounded-lg cursor-pointer transition-colors ${
                   activeSection === item.href
-                    ? "text-blue-600"
-                    : "text-slate-700 hover:text-blue-600"
+                    ? "text-blue-600 bg-blue-50/70"
+                    : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                 }`}
               >
                 {item.name}
               </button>
             ))}
-            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+            <div className="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2.5">
               <a
                 href="/resume/Hammad-Ur-Rehman-Resume.pdf"
                 download="Hammad-Ur-Rehman-Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
               >
                 <FileText className="w-4 h-4 text-slate-500" />
                 Download Résumé
@@ -171,7 +171,7 @@ export default function Navbar() {
                 href="https://www.linkedin.com/in/hammad-ur-rehman-b36b8229b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
               >
                 LinkedIn Profile
                 <ArrowUpRight className="w-4 h-4" />

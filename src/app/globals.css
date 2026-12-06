@@ -13,6 +13,7 @@
 /* ─── Base Styles ─── */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   background-color: #f8fafc;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
@@ -24,6 +25,7 @@ body {
   background-color: #f8fafc;
   color: #0f172a;
   overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.5;
 }
 
